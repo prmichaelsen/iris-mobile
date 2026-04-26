@@ -1,0 +1,28 @@
+{
+  "name": "iris-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile app wrapper for iris bilingual voice chat using Capacitor",
+  "scripts": {
+    "build": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "sync": "npx cap sync"
+  },
+  "author": "Patrick Michaelsen",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor-firebase/app": "^8.1.0",
+    "@capacitor-firebase/messaging": "^8.1.0",
+    "@capacitor/android": "^8.1.0",
+    "@capacitor/cli": "^7.5.0",
+    "@capacitor/core": "^8.1.0",
+    "@capacitor/ios": "^8.1.0",
+    "@capacitor/network": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "typescript": "^5.9.3"
+  }
+}
