@@ -1,0 +1,100 @@
+workflows:
+  ios:
+    name: iOS Build
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: site.askiris.app
+      vars:
+        XCODE_WORKSPACE: "App.xcworkspace"
+        XCODE_SCHEME: "App"
+        APP_STORE_APP_ID: 0  # TODO: Set after app created in App Store Connect
+      node: v22
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Install CocoaPods
+        script: cd ios/App && pod install
+      - name: Sync Capacitor
+        script: npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd $CM_BUILD_DIR/ios/App
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" || echo "0")
+          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+      - name: Build IPA
+        script: |
+          cd $CM_BUILD_DIR/ios/App
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - ios/App/build/ios/ipa/App.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android:
+    name: Android Build
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      android_signing:
+        - iris_keystore  # TODO: Configure in Codemagic
+      groups:
+        - google_play  # TODO: Configure in Codemagic
+      vars:
+        PACKAGE_NAME: "site.askiris.app"
+      java: 21
+      node: v22
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Set Android SDK location
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Install dependencies
+        script: npm install
+      - name: Sync Capacitor
+        script: npx cap sync android
+      - name: Build Android release
+        script: |
+          LATEST_BUILD=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" || echo "0")
+          if [ -z "$LATEST_BUILD" ]; then
+            UPDATED_BUILD=$BUILD_NUMBER
+          else
+            UPDATED_BUILD=$(($LATEST_BUILD + 1))
+          fi
+          cd $CM_BUILD_DIR/android
+          ./gradlew bundleRelease \
+            -PversionCode=$UPDATED_BUILD \
+            -PversionName=1.0.$UPDATED_BUILD
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+      - android/app/build/outputs/**/*.apk
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
