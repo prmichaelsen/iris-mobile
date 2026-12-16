@@ -7,14 +7,14 @@ const config: CapacitorConfig = {
   server: {
     // Load the live site. Iris logs in with email + password on the
     // same origin (cookie session), so login stays in the WebView.
-    url: 'https://askiris.site',
+    url: 'https://askiris.chat',
     // Navigations to these hosts stay inside the WebView; anything else
     // opens in Safari. Stripe Checkout and the billing portal are here so
-    // their redirect back to askiris.site returns into the app, not Safari.
+    // their redirect back to askiris.chat returns into the app, not Safari.
     // fetch/WebSocket/WebRTC (ElevenLabs live voice) are not navigations
     // and need no entry.
     allowNavigation: [
-      'askiris.site',
+      'askiris.chat',
       'checkout.stripe.com',
       'billing.stripe.com',
     ],

@@ -5,7 +5,7 @@ project:
   status: in_progress
   description: |
     Mobile app wrapper for iris bilingual voice chat. Write once, deploy to
-    Android and iOS via Capacitor. Wraps the live iris web app at askiris.site.
+    Android and iOS via Capacitor. Wraps the live iris web app at askiris.chat.
 
 milestones: []
 
@@ -32,7 +32,7 @@ next_steps:
   - Test on iOS and Android simulators/devices
 
 notes:
-  - Wraps https://askiris.site (production iris deployment)
+  - Wraps https://askiris.chat (production iris deployment)
   - Uses Capacitor 7.5+ for cross-platform deployment
   - Minimal custom code — mostly native config
   - Share auth session with web app via cookies

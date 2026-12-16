@@ -7,7 +7,7 @@ iOS app for Iris, the German/English voice-chat tutor, built with Capacitor.
 ## What it does
 
 An iOS app (Capacitor 8) that loads the live Iris site,
-https://askiris.site, in a native web view. Bundle ID `chat.askiris.app`.
+https://askiris.chat, in a native web view. Bundle ID `chat.askiris.app`.
 It follows the setup of `prmichaelsen/reflect-mobile`:
 
 - UIScene lifecycle (`SceneDelegate` + `UIApplicationSceneManifest`);
@@ -16,7 +16,7 @@ It follows the setup of `prmichaelsen/reflect-mobile`:
   `AVAudioSession` set to playAndRecord / voiceChat before the web view
   starts, so a live voice call keeps going with the screen locked.
 - No push entitlement (the App ID has no Push capability).
-- `allowNavigation` keeps askiris.site and Stripe Checkout / billing
+- `allowNavigation` keeps askiris.chat and Stripe Checkout / billing
   portal inside the app.
 
 The app icon is `assets/icon-only.png`: the raised cream serif "I" on
