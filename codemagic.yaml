@@ -11,7 +11,8 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: site.askiris.app
+        # Codemagic fetches the App Store profile "Iris Chat App Store" for this ID.
+        bundle_identifier: chat.askiris.app
       vars:
         XCODE_WORKSPACE: "App.xcworkspace"
         XCODE_SCHEME: "App"

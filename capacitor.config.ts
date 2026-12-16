@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'site.askiris.app',
+  appId: 'chat.askiris.app',
   appName: 'Iris',
   webDir: 'www',
   server: {

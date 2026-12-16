@@ -7,7 +7,7 @@ iOS app for Iris, the German/English voice-chat tutor, built with Capacitor.
 ## What it does
 
 An iOS app (Capacitor 8) that loads the live Iris site,
-https://askiris.site, in a native web view. Bundle ID `site.askiris.app`.
+https://askiris.site, in a native web view. Bundle ID `chat.askiris.app`.
 It follows the setup of `prmichaelsen/reflect-mobile`:
 
 - UIScene lifecycle (`SceneDelegate` + `UIApplicationSceneManifest`);
