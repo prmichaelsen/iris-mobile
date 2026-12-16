@@ -33,6 +33,20 @@ unchanged.
 Codemagic builds `main` on every push (`codemagic.yaml`, workflow
 `ios`) and submits the IPA to internal TestFlight.
 
+App Store Connect record:
+
+| Field     | Value                  |
+|-----------|------------------------|
+| Name      | Iris: Language Tutor   |
+| Apple ID  | 6848356927             |
+| Bundle ID | chat.askiris.app       |
+| SKU       | iris-mobile            |
+
+"Iris" was taken in the App Store, so the originator named the record
+"Iris: Language Tutor". The home-screen name (`CFBundleDisplayName`)
+stays "Iris". TestFlight has an internal group "Internal" with access
+to all builds.
+
 ## Quick Start
 
 ```bash

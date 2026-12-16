@@ -16,9 +16,9 @@ workflows:
       vars:
         XCODE_WORKSPACE: "App.xcworkspace"
         XCODE_SCHEME: "App"
-        # Apple ID of the "Iris" app record in App Store Connect.
-        # Empty until the record exists; the build-number step then starts at 1.
-        APP_STORE_APP_ID: ""
+        # Apple ID of the App Store Connect record "Iris: Language Tutor"
+        # ("Iris" was taken; name chosen by the originator 2026-12-16).
+        APP_STORE_APP_ID: "6848356927"
       node: v22
       xcode: latest
       cocoapods: default
