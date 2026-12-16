@@ -16,6 +16,10 @@ It follows the setup of `prmichaelsen/reflect-mobile`:
   `AVAudioSession` set to playAndRecord / voiceChat before the web view
   starts, so a live voice call keeps going with the screen locked.
 - No push entitlement (the App ID has no Push capability).
+- Password AutoFill: `ios/App/App/App.entitlements` holds
+  `webcredentials:askiris.chat` (Associated Domains is on for the App ID).
+  askiris.chat serves `/.well-known/apple-app-site-association` naming
+  `DFDZG3VAF2.chat.askiris.app`.
 - `allowNavigation` keeps askiris.chat and Stripe Checkout / billing
   portal inside the app.
 
