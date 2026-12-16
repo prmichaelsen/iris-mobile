@@ -1,12 +1,32 @@
 # iris-mobile
 
-Mobile app wrapper for iris bilingual voice chat using Capacitor — write once, deploy to Android and iOS.
+iOS app for Iris, the German/English voice-chat tutor, built with Capacitor.
 
 > Built with [Agent Context Protocol](https://github.com/prmichaelsen/agent-context-protocol)
 
 ## What it does
 
-Wraps the iris web app (https://askiris.site) as a native iOS and Android application. Single codebase, cross-platform deployment via Capacitor.
+An iOS app (Capacitor 8) that loads the live Iris site,
+https://askiris.site, in a native web view. Bundle ID `site.askiris.app`.
+It follows the setup of `prmichaelsen/reflect-mobile`:
+
+- UIScene lifecycle (`SceneDelegate` + `UIApplicationSceneManifest`);
+  apps built with the iOS 27 SDK crash at launch without it.
+- Background audio: `UIBackgroundModes = audio` and an
+  `AVAudioSession` set to playAndRecord / voiceChat before the web view
+  starts, so a live voice call keeps going with the screen locked.
+- No push entitlement (the App ID has no Push capability).
+- `allowNavigation` keeps askiris.site and Stripe Checkout / billing
+  portal inside the app.
+
+Icon and splash are rendered from Iris's `public/favicon.svg`
+(`scripts/render-assets.py` writes `assets/`), then `npm run assets`
+writes the iOS asset catalog.
+
+## Builds
+
+Codemagic builds `main` on every push (`codemagic.yaml`, workflow
+`ios`) and submits the IPA to internal TestFlight.
 
 ## Quick Start
 
@@ -14,16 +34,8 @@ Wraps the iris web app (https://askiris.site) as a native iOS and Android applic
 cd ~/.acp/projects/iris-mobile
 npm install
 npm run sync
-npm run open:ios    # or open:android
+npm run open:ios    # needs a Mac with Xcode + CocoaPods
 ```
-
-## Features
-
-- Write once, deploy to Android and iOS
-- Wraps iris bilingual voice chat web app
-- Native mobile experience via Capacitor
-- Firebase Cloud Messaging for push notifications
-- Custom splash screen
 
 ## Development
 
@@ -51,7 +63,6 @@ iris-mobile/
 │   ├── patterns/        # Architectural patterns
 │   └── progress.yaml    # Progress tracking
 ├── www/                 # Capacitor web directory
-├── android/             # Android native code
 └── ios/                 # iOS native code
 ```
 
@@ -63,9 +74,6 @@ npm run sync
 
 # Open iOS Xcode project
 npm run open:ios
-
-# Open Android Studio project
-npm run open:android
 ```
 
 ## License

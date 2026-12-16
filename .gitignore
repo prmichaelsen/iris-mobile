@@ -42,10 +42,13 @@ yarn-error.log*
 coverage/
 .nyc_output/
 
-# Capacitor
-www/
+# Capacitor (ios/ and www/ are committed; Codemagic builds from them)
 android/
-ios/
+ios/App/Pods/
+ios/App/build/
+ios/App/DerivedData/
+*.ipa
+*.xcarchive
 
 # Misc
 .cache/

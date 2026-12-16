@@ -1,25 +1,21 @@
 {
   "name": "iris-mobile",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Mobile app wrapper for iris bilingual voice chat using Capacitor",
+  "description": "Capacitor iOS shell for Iris (askiris.site), the German/English voice-chat tutor",
   "scripts": {
     "build": "npx cap sync",
-    "open:android": "npx cap open android",
     "open:ios": "npx cap open ios",
-    "sync": "npx cap sync"
+    "sync": "npx cap sync",
+    "assets": "npx capacitor-assets generate --ios --iconBackgroundColor '#b8613f' --splashBackgroundColor '#1b1a18' --splashBackgroundColorDark '#1b1a18'"
   },
   "author": "Patrick Michaelsen",
   "license": "MIT",
   "dependencies": {
-    "@capacitor-firebase/app": "^8.1.0",
-    "@capacitor-firebase/messaging": "^8.1.0",
-    "@capacitor/android": "^8.1.0",
-    "@capacitor/cli": "^7.5.0",
-    "@capacitor/core": "^8.1.0",
-    "@capacitor/ios": "^8.1.0",
-    "@capacitor/network": "^8.0.1",
-    "@capacitor/splash-screen": "^8.0.1"
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/splash-screen": "^8.0.2"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
