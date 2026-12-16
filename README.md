@@ -19,9 +19,14 @@ It follows the setup of `prmichaelsen/reflect-mobile`:
 - `allowNavigation` keeps askiris.site and Stripe Checkout / billing
   portal inside the app.
 
-Icon and splash are rendered from Iris's `public/favicon.svg`
-(`scripts/render-assets.py` writes `assets/`), then `npm run assets`
-writes the iOS asset catalog.
+The app icon is `assets/icon-only.png`: the raised cream serif "I" on
+terracotta that the originator picked (1024x1024, RGB, no alpha, square
+corners; iOS applies its own mask). It is copied unchanged into
+`ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`.
+The splash is rendered from Iris's `public/favicon.svg`
+(`scripts/render-assets.py` writes `assets/splash*.png`), then
+`npm run assets` writes the iOS asset catalog and copies the icon back
+unchanged.
 
 ## Builds
 
