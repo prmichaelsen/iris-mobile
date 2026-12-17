@@ -37,9 +37,13 @@ RGBA (210x148pt), which the storyboard draws centred and unscaled. It is
 a committed asset, not rendered by the script: it was lifted off a
 generated wordmark (`assets/launch-wordmark-source.png`, Replicate
 nano-banana edit of the icon, upscaled 4x with Real-ESRGAN) the same way
-the script lifts the "I". The originator picked it on 2026-12-17. The native
-background colour (`capacitor.config.ts`, storyboard root view) is the
-gradient's mid terracotta `#c27556`. `npm run assets` copies the icon and
+the script lifts the "I". The originator picked it on 2026-12-17. The
+launch colour (storyboard root view, SplashScreen plugin
+`backgroundColor`) is the gradient's mid terracotta `#c27556`. The
+WebView background (`ios.backgroundColor` in `capacitor.config.ts`) is
+the page's `#1b1a18`, never the terracotta: iOS shows it in the
+status-bar band above the page, so terracotta there paints an orange
+gradient at the top of the app (build 4). `npm run assets` copies the icon and
 runs the script (needs numpy + Pillow).
 
 ## Builds

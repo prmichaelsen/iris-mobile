@@ -22,10 +22,13 @@ const config: CapacitorConfig = {
   },
   ios: {
     allowsLinkPreview: false,
-    // Mid terracotta of the app icon's gradient, so nothing dark shows
-    // before or after the launch screen (scripts/render-launch-screen.py
-    // prints it). The web page's own #1b1a18 takes over once it loads.
-    backgroundColor: '#c27556',
+    // The page background (manifest theme_color), NOT the launch
+    // terracotta. This is the WKWebView's native background: iOS shows it
+    // in the status-bar band above the page and on overscroll, so a
+    // terracotta value here paints an orange gradient at the top of the
+    // app (build 4). Terracotta lives only in LaunchScreen.storyboard and
+    // the SplashScreen plugin below.
+    backgroundColor: '#1b1a18',
   },
   plugins: {
     SplashScreen: {
