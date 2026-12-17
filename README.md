@@ -27,10 +27,20 @@ The app icon is `assets/icon-only.png`: the raised cream serif "I" on
 terracotta that the originator picked (1024x1024, RGB, no alpha, square
 corners; iOS applies its own mask). It is copied unchanged into
 `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`.
-The splash is rendered from Iris's `public/favicon.svg`
-(`scripts/render-assets.py` writes `assets/splash*.png`), then
-`npm run assets` writes the iOS asset catalog and copies the icon back
-unchanged.
+The launch screen is the icon's terracotta, full bleed, with an
+"Ask / Iris" wordmark in the icon's raised cream serif, centred, in light
+and dark mode. `scripts/render-launch-screen.py` fits the icon's gradient
+from `assets/icon-only.png` and writes it, without the letter, to
+`SplashBackground.imageset`, which `LaunchScreen.storyboard` stretches to
+the whole screen. `Splash.imageset` is the wordmark and its shadow as
+RGBA (210x148pt), which the storyboard draws centred and unscaled. It is
+a committed asset, not rendered by the script: it was lifted off a
+generated wordmark (`assets/launch-wordmark-source.png`, Replicate
+nano-banana edit of the icon, upscaled 4x with Real-ESRGAN) the same way
+the script lifts the "I". The originator picked it on 2026-12-17. The native
+background colour (`capacitor.config.ts`, storyboard root view) is the
+gradient's mid terracotta `#c27556`. `npm run assets` copies the icon and
+runs the script (needs numpy + Pillow).
 
 ## Builds
 

@@ -22,14 +22,16 @@ const config: CapacitorConfig = {
   },
   ios: {
     allowsLinkPreview: false,
-    // Iris's page background (manifest theme_color).
-    backgroundColor: '#1b1a18',
+    // Mid terracotta of the app icon's gradient, so nothing dark shows
+    // before or after the launch screen (scripts/render-launch-screen.py
+    // prints it). The web page's own #1b1a18 takes over once it loads.
+    backgroundColor: '#c27556',
   },
   plugins: {
     SplashScreen: {
       launchAutoHide: true,
       launchShowDuration: 1500,
-      backgroundColor: '#1b1a18',
+      backgroundColor: '#c27556',
       showSpinner: false,
     },
   },
