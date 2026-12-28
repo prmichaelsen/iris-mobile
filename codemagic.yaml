@@ -62,3 +62,32 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false  # internal TestFlight only; true submits to external Beta App Review
+
+  # Compiles the app for the simulator. Nothing is signed or uploaded, so it
+  # can check a branch without a TestFlight build. Started through the API.
+  ios-compile:
+    name: iOS compile check
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: v22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Sync Capacitor
+        script: npx cap sync ios
+      - name: Install CocoaPods
+        script: cd ios/App && pod install
+      - name: Compile
+        script: |
+          set -o pipefail
+          cd ios/App
+          mkdir -p /tmp/xcodebuild_logs
+          xcodebuild -workspace App.xcworkspace -scheme App \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build \
+            | tee /tmp/xcodebuild_logs/compile.log | grep -E "error:|warning: .*Iris|BUILD" 
+    artifacts:
+      - /tmp/xcodebuild_logs/*.log
