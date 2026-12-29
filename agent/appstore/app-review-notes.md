@@ -4,11 +4,13 @@ For the "Sign-In Required" and "Notes" fields in App Store Connect.
 
 ## Demo account
 
-- User name: appreview@askiris.chat (waiting for the originator to confirm
-  the address; the account is not created yet)
+- User name: appreview@askiris.chat
 - Password: kept in the reflect secret `iris.reviewer_password`, entered in
   App Store Connect only, never committed
-- The account is confirmed, holds 100,000 credits and cannot be deleted.
+- The account is confirmed, holds about 101,000 credits and cannot be
+  deleted.
+- Verified 2026-12-29: it signs in on askiris.chat and completes a voice
+  turn. Sign-in on the iPhone build is still to be checked on a device.
 
 ## Notes to paste
 
