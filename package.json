@@ -7,7 +7,8 @@
     "build": "npx cap sync",
     "open:ios": "npx cap open ios",
     "sync": "npx cap sync",
-    "assets": "cp assets/icon-only.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png && python3 scripts/render-launch-screen.py"
+    "assets": "cp assets/icon-only.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png && python3 scripts/render-launch-screen.py",
+    "test": "node --test test/*.test.mjs"
   },
   "author": "Patrick Michaelsen",
   "license": "MIT",
